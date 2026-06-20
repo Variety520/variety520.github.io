@@ -1,0 +1,44 @@
+{{ define "main" }}
+  {{ if .IsHome }}
+    <div class="mb-16">
+      <div class="flex items-center gap-5 mb-6">
+        {{ with site.Params.avatar }}
+          <div class="h-20 w-20 shrink-0 rounded-full border border-black/10 bg-white/50 p-2.5">
+            <img class="h-full w-full rounded-full" src="{{ . }}" alt="{{ site.Params.name }}">
+          </div>
+        {{ end }}
+        <div>
+          <div class="text-2xl font-bold">{{ site.Params.name }}</div>
+          <div class="text-sm opacity-70">{{ site.Params.bio }}</div>
+          <div class="text-xs opacity-50 mt-1">{{ site.Params.affiliation }}</div>
+        </div>
+      </div>
+      {{ with .Content }}
+        <div class="prose prose-neutral dark:prose-invert max-w-none">{{ . }}</div>
+      {{ end }}
+    </div>
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-6">近期文章</h2>
+  {{ end }}
+
+  {{ $pages := where site.RegularPages "Section" "posts" }}
+  {{ $paginator := .Paginate $pages }}
+  {{ range $index, $page := $paginator.Pages }}
+    <section class="relative mb-10">
+      <h2 class="my-0! text-xl font-medium">
+        <a class="no-underline" href="{{ $page.Permalink }}">{{ $page.Title }}</a>
+      </h2>
+      <time class="text-xs opacity-60">{{ $page.Date | time.Format ":date_medium" }}</time>
+    </section>
+  {{ end }}
+
+  {{ if gt $paginator.TotalPages 1 }}
+    <nav class="mt-14 flex">
+      {{ if $paginator.HasPrev }}
+        <a class="btn" href="{{ $paginator.Prev.URL }}">← 上一页</a>
+      {{ end }}
+      {{ if $paginator.HasNext }}
+        <a class="btn ml-auto" href="{{ $paginator.Next.URL }}">下一页 →</a>
+      {{ end }}
+    </nav>
+  {{ end }}
+{{ end }}

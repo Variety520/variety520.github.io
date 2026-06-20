@@ -1,0 +1,47 @@
+baseURL = "https://variety520.github.io/"
+title = "胡强德 | Hu Qiangde"
+theme = "hugo-paper"
+locale = "zh-Hans"
+defaultContentLanguage = "zh"
+enableEmoji = true
+enableInlineShortcodes = true
+hasCJKLanguage = true
+buildFuture = true
+
+[pagination]
+  pagerSize = 5
+
+[params]
+  color = "linen"
+  github = "Variety520"
+  avatar = ""
+  name = "胡强德"
+  bio = "关节外科 · 假体周围感染 · 翻修术"
+  location = "乌鲁木齐"
+  affiliation = "新疆医科大学第一附属医院"
+  mainSections = ["posts"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 1
+  [[menu.main]]
+    identifier = "publications"
+    name = "论文"
+    url = "/publications/"
+    weight = 2
+  [[menu.main]]
+    identifier = "posts"
+    name = "笔记"
+    url = "/posts/"
+    weight = 3
+
+[taxonomies]
+  tag = "tags"
